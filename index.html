@@ -1,230 +1,665 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
+  <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zenora Care — Melbourne Referral &amp; Onboarding</title>
+  <title>Zenora Care — Melbourne NDIS Referral Flyer &amp; Intake</title>
   <style>
     :root {
       --bg: #EFECE4;
+      --oat: #F6F3EC;
       --surface: #FFFFFF;
-      --sage: #B4D2C2;
-      --sage-deep: #7BA892;
+      --sage: #B8D5C5;
+      --sage-deep: #0E5A4C;
+      --sage-mid: #7BA892;
       --sage-soft: #DCECE4;
       --ink: #132F28;
       --muted: #3A574F;
-      --gold: #D9A92C;
+      --gold: #DFB538;
       --gold-soft: #F3E5B5;
-      --radius: 24px;
+      --border: rgba(19, 47, 40, 0.14);
+      --radius: 20px;
+      --shadow: 0 14px 34px rgba(19, 47, 40, 0.07);
     }
+
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
     body {
       margin: 0;
-      padding: 28px 16px 88px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      background: var(--bg);
+      padding: 0 0 92px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       color: var(--ink);
+      background: var(--bg);
       line-height: 1.5;
     }
-    .wrap { max-width: 840px; margin: 0 auto; }
+
+    .site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand-mark { width: 38px; height: 38px; flex: 0 0 auto; }
+    .brand-name { font-weight: 800; letter-spacing: 0.05em; color: var(--sage-deep); font-size: 1rem; line-height: 1.1; }
+    .brand-sub { font-size: 0.78rem; color: var(--muted); }
+
+    .header-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .page {
+      max-width: 1200px;
+      margin: 24px auto 0;
+      padding: 0 24px;
+      display: grid;
+      gap: 20px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--sage-deep); color: #FFFFFF; }
+    .btn-gold { background: var(--gold); color: var(--ink); }
+    .btn-ghost { background: var(--surface); color: var(--ink); border-color: var(--border); }
+
     .hero {
-      background: var(--sage);
-      border: 1.5px solid var(--sage-deep);
-      border-bottom: 5px solid var(--gold);
+      background: linear-gradient(120deg, #B8D5C5 0%, #CBE2D6 65%, #DCECE4 100%);
+      border: 1px solid var(--border);
+      border-bottom: 4px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 36px 34px;
+      box-shadow: var(--shadow);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--sage-deep);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 14px 0 8px;
+      font-size: clamp(2rem, 3.6vw, 2.9rem);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-sub {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 1.04rem;
+    }
+
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-kicker {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--sage-soft);
+      color: var(--sage-deep);
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .card-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--sage-deep);
+      margin-bottom: 6px;
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .pillar {
+      background: #F9FBFA;
+      border: 1px solid rgba(14, 90, 76, 0.2);
+      border-left: 4px solid var(--sage-deep);
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: 0 6px 18px rgba(19, 47, 40, 0.04);
+    }
+
+    .pillar strong { display: block; color: var(--ink); font-size: 1.05rem; margin-bottom: 4px; }
+    .pillar span { color: var(--muted); font-size: 0.92rem; }
+
+    /* Care Pathways contrast & hierarchy */
+    .pathway-panel {
+      background: #F4F8F6;
+      border-color: rgba(14, 90, 76, 0.22);
+    }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .tab {
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .tab[aria-selected="true"] { background: var(--sage-deep); color: #FFFFFF; border-color: var(--sage-deep); }
+
+    .slide-box {
+      position: relative;
+      border: 1px solid rgba(14, 90, 76, 0.22);
+      border-left: 5px solid var(--sage-deep);
+      border-radius: 16px;
+      padding: 24px 26px;
+      background: var(--surface);
+      box-shadow: 0 8px 22px rgba(19, 47, 40, 0.05);
+    }
+
+    .slide { display: none; gap: 10px; }
+    .slide.active { display: grid; }
+
+    .pathway-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--sage-soft);
+      color: var(--sage-deep);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .pathway-tag.urgent {
+      background: var(--gold-soft);
+      color: var(--ink);
+    }
+
+    .slide h2 {
+      margin: 2px 0 0;
+      font-size: 1.5rem;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+    }
+
+    .slide-desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+      max-width: 66ch;
+    }
+
+    .slide-meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .meta-card {
+      background: var(--oat);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--gold);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+
+    .meta-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--sage-deep);
+      margin-bottom: 3px;
+    }
+
+    .slider-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .nav-group { display: flex; align-items: center; gap: 8px; }
+    .dots { display: flex; gap: 6px; }
+    .dot { width: 10px; height: 10px; border-radius: 999px; border: 0; background: rgba(19, 47, 40, 0.24); cursor: pointer; padding: 0; }
+    .dot.active { width: 24px; background: var(--sage-deep); }
+
+    /* Upfront Expectations matched to Care Pathways */
+    .expectations-panel {
+      background: #FAF7EE;
+      border-color: rgba(19, 47, 40, 0.18);
+    }
+
+    .expectations-panel .panel-kicker {
+      background: var(--gold-soft);
+      color: var(--ink);
+    }
+
+    .expectations {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .exp-card {
+      background: var(--surface);
+      border: 1px solid rgba(19, 47, 40, 0.16);
+      border-left: 4px solid var(--gold);
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: 0 6px 18px rgba(19, 47, 40, 0.04);
+    }
+
+    .exp-card strong { display: block; color: var(--ink); font-size: 1.03rem; margin-bottom: 4px; }
+    .exp-card span { color: var(--muted); font-size: 0.92rem; }
+
+    /* Referral Hub matched to Care Pathways */
+    .cta-hub {
+      background: #E9F2ED;
+      border: 1px solid rgba(14, 90, 76, 0.22);
+      border-left: 5px solid var(--sage-deep);
       border-radius: var(--radius);
       padding: 28px 30px;
-      margin-bottom: 18px;
+      box-shadow: var(--shadow);
     }
-    .tag {
-      display: inline-block;
+
+    .cta-hub .panel-kicker { background: var(--surface); }
+    .cta-hub h2 { margin: 0 0 6px; font-size: 1.5rem; letter-spacing: -0.015em; }
+    .cta-hub > p { margin: 0 0 18px; color: var(--muted); }
+
+    .cta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .cta-card {
       background: var(--surface);
-      color: #194E40;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 5px 13px;
+      border: 1px solid rgba(14, 90, 76, 0.18);
+      border-left: 4px solid var(--sage-mid);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: grid;
+      gap: 12px;
+      align-content: space-between;
+      box-shadow: 0 6px 18px rgba(19, 47, 40, 0.04);
+    }
+
+    .cta-card.featured { border-left-color: var(--gold); }
+    .cta-card strong { display: block; font-size: 1.04rem; color: var(--ink); margin-bottom: 4px; }
+    .cta-card p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+
+    .reveal { opacity: 0; transform: translateY(12px); transition: opacity 0.4s ease, transform 0.4s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    .sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background: #102B25;
+      color: #FFFFFF;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 10px 20px;
+    }
+
+    .sticky-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .sticky-label { font-weight: 700; font-size: 0.92rem; }
+    .sticky-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 78px;
+      transform: translateX(-50%) translateY(10px);
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: 10px 16px;
       border-radius: 999px;
-      margin-bottom: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 50;
     }
-    h1 { margin: 0 0 8px; font-size: clamp(28px, 4.5vw, 40px); line-height: 1.12; }
-    .sub { margin: 0 0 18px; font-size: 15px; font-weight: 600; color: #1D463B; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    .btn-primary {
-      display: inline-block; background: #144438; color: #FFFFFF; text-decoration: none;
-      font-weight: 700; font-size: 14.5px; padding: 12px 20px; border-radius: 999px;
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 900px) {
+      .pillars, .expectations, .cta-grid, .slide-meta { grid-template-columns: 1fr; }
+      .sticky-label { display: none; }
     }
-    .btn-secondary {
-      display: inline-block; background: #FFFFFF; color: #144438; border: 1.5px solid #4A8772;
-      text-decoration: none; font-weight: 700; font-size: 14px; padding: 11px 18px; border-radius: 999px;
-    }
-    .card {
-      background: var(--surface); border: 1.5px solid #C6D8CE; border-radius: var(--radius);
-      padding: 24px 26px; margin-bottom: 18px;
-    }
-    h2 { margin: 0 0 14px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.09em; color: #195142; }
-    .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    .pillar { background: var(--sage-soft); border: 1px solid #A8C9B8; border-radius: 18px; padding: 16px; }
-    .pillar strong { display: block; font-size: 16px; margin-bottom: 4px; }
-    .pillar span { font-size: 14px; color: var(--muted); }
-    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    .tab-btn {
-      appearance: none; border: 1.5px solid #9EC2B0; background: #F4F9F6; color: var(--ink);
-      font-weight: 700; font-size: 13px; padding: 8px 14px; border-radius: 999px; cursor: pointer;
-    }
-    .tab-btn.active { background: #1B5445; color: #FFFFFF; border-color: #1B5445; }
-    .slider-viewport { overflow: hidden; border-radius: 18px; border: 1px solid #C6D8CE; background: #F5FAF7; }
-    .slider-track { display: flex; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
-    .slide { min-width: 100%; padding: 20px 22px; border-left: 6px solid #4A8772; }
-    .slide-code { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #2B6554; margin-bottom: 4px; }
-    .slide-title { font-size: 20px; font-weight: 700; margin: 0 0 6px; }
-    .slide-desc { margin: 0 0 14px; font-size: 15px; color: var(--muted); }
-    .slide-cta { display: inline-block; background: #1B5445; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 13.5px; padding: 9px 16px; border-radius: 999px; }
-    .slider-controls { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; gap: 12px; }
-    .dots { display: flex; gap: 7px; align-items: center; }
-    .dot { width: 10px; height: 10px; border-radius: 999px; border: none; background: #BDD4C8; cursor: pointer; padding: 0; }
-    .dot.active { width: 26px; background: #1B5445; }
-    .auto-toggle { appearance: none; border: 1px solid #B5CEBF; background: #FFFFFF; color: #195142; font-size: 12.5px; font-weight: 600; padding: 6px 12px; border-radius: 999px; cursor: pointer; }
-    .capture-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    .capture-box { background: var(--gold-soft); border: 1.5px solid #D9BE6C; border-radius: 18px; padding: 16px 18px; }
-    .capture-box strong { display: block; font-size: 15.5px; color: #144438; margin-bottom: 4px; }
-    .capture-box span { font-size: 14px; color: #263A34; }
-    .cta-hub { background: #C3DDD0; border: 1.5px solid var(--sage-deep); border-radius: var(--radius); padding: 24px 26px; margin-bottom: 16px; }
-    .cta-title { font-size: 21px; font-weight: 700; margin: 0 0 4px; }
-    .cta-sub { font-size: 14.5px; color: #1E493E; margin: 0 0 14px; }
-    .cta-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    .cta-option { background: #FFFFFF; border: 1.5px solid #9EC2B0; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
-    .cta-option strong { display: block; font-size: 15px; color: #132F28; margin-bottom: 4px; }
-    .cta-option p { margin: 0; font-size: 13.5px; color: var(--muted); }
-    .cta-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .cta-option a, .cta-option button { text-decoration: none; border: none; background: #144438; color: #FFFFFF; font-weight: 700; font-size: 13px; padding: 9px 15px; border-radius: 999px; cursor: pointer; }
-    .cta-option a.alt, .cta-option button.alt { background: #E7F2EC; color: #144438; border: 1px solid #4A8772; }
-    .sticky-bar { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(19, 47, 40, 0.96); color: #FFFFFF; padding: 10px 16px; z-index: 50; border-top: 3px solid var(--gold); }
-    .sticky-inner { max-width: 840px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-    .sticky-label { font-size: 13.5px; font-weight: 700; }
-    .sticky-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .sticky-actions a { text-decoration: none; font-size: 12.5px; font-weight: 700; padding: 7px 13px; border-radius: 999px; }
-    .sticky-form { background: var(--gold); color: #132F28; }
-    .sticky-call { background: #DCECE4; color: #132F28; }
-    .sticky-mail { background: #FFFFFF; color: #132F28; }
-    .footer { background: var(--surface); border: 1.5px solid #B5CEBF; border-radius: 999px; padding: 13px 20px; text-align: center; font-size: 14px; font-weight: 700; color: #15493C; }
-    .footer a { color: #15493C; text-decoration: none; }
-    .toast { position: fixed; right: 18px; bottom: 72px; background: #132F28; color: #FFFFFF; border: 1.5px solid var(--gold); padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; z-index: 60; }
-    .toast.show { opacity: 1; transform: translateY(0); }
-    @media (max-width: 720px) { .pillars, .capture-grid, .cta-options { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header class="hero">
-      <div class="tag">Zenora Care &middot; Melbourne</div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="Zenora Care home">
+        <svg class="brand-mark" viewBox="0 0 64 64" role="img" aria-label="Zenora logo mark">
+          <circle cx="32" cy="11" r="7.5" fill="#F3C623" />
+          <path d="M10 22c9 5 35 5 44 0v11c-9 5-35 5-44 0V22z" fill="#0E5A4C" />
+          <path d="M10 58c8-11 19-19 31-24l4 8c-9 4-18 10-25 16H10z" fill="#0E5A4C" />
+          <path d="M33 47c7-5 16-6 25-3v9c-7-2-15-1-22 3l-3-9z" fill="#0E5A4C" />
+        </svg>
+        <div>
+          <div class="brand-name">ZENORA CARE</div>
+          <div class="brand-sub">Melbourne, VIC · NDIS Referral Hub</div>
+        </div>
+      </a>
+      <div class="header-actions">
+        <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSfMG6juvZsI3c-AmIUkO9FDYS0HyadG0NYlz3QAxX1LCCsItg/viewform" target="_blank" rel="noopener noreferrer" data-intake-link>Start 2-Minute Referral</a>
+        <a class="btn btn-ghost" href="tel:1800730713">Call 1800 730 713</a>
+        <a class="btn btn-ghost" href="mailto:info@zenoracare.com.au?subject=Zenora%20Care%20Referral%20Enquiry">Email Our Team</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="page">
+    <section class="hero">
+      <span class="eyebrow">Zenora Care · Melbourne</span>
       <h1>Fast, clear NDIS intake.</h1>
-      <p class="sub">Support Coordinators &bull; Hospital Discharge Teams &bull; Families &amp; Carers &bull; Self-Managed</p>
-      <div class="hero-actions">
-        <a class="btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSfMG6juvZsI3c-AmIUkO9FDYS0HyadG0NYlz3QAxX1LCCsItg/viewform" target="_blank" rel="noopener">Start 2-Minute Referral</a>
-        <a class="btn-secondary" href="tel:1800730713">Call 1800 730 713</a>
-        <a class="btn-secondary" href="mailto:info@zenoracare.com.au?subject=NDIS%20Referral%20Enquiry%20%E2%80%94%20Zenora%20Care">Email Our Team</a>
+      <p class="hero-sub">Support Coordinators · Hospital Discharge Teams · Families &amp; Carers · Self-Managed</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSfMG6juvZsI3c-AmIUkO9FDYS0HyadG0NYlz3QAxX1LCCsItg/viewform" target="_blank" rel="noopener noreferrer" data-intake-link>Start 2-Minute Referral</a>
+        <a class="btn btn-ghost" href="tel:1800730713">Call 1800 730 713</a>
+        <button class="btn btn-ghost" type="button" id="copyPageLink">Copy Link</button>
       </div>
-    </header>
-    <section class="card">
-      <h2>Why Referrers Switch</h2>
+    </section>
+
+    <section class="panel reveal" aria-label="Why referrers switch">
+      <div class="panel-kicker">Why Referrers Switch</div>
       <div class="pillars">
-        <div class="pillar"><strong>Less Chasing</strong><span>Honest yes/no capacity checks without endless threads.</span></div>
-        <div class="pillar"><strong>Safer Handovers</strong><span>BSP, safety &amp; discharge notes screened before Shift 1.</span></div>
-        <div class="pillar"><strong>Right-Fit Matching</strong><span>CALD background, language &amp; carer preferences early.</span></div>
-      </div>
-    </section>
-    <section class="card">
-      <h2>Care Pathways</h2>
-      <div class="tabs">
-        <button class="tab-btn active" type="button" data-slide="0">Pathway A &middot; Core</button>
-        <button class="tab-btn" type="button" data-slide="1">Pathway B &middot; Discharge</button>
-        <button class="tab-btn" type="button" data-slide="2">Pathway C &middot; High-Intensity</button>
-        <button class="tab-btn" type="button" data-slide="3">Pathway D &middot; SIL / SDA / Respite</button>
-      </div>
-      <div class="slider-viewport" id="pathwaySlider">
-        <div class="slider-track" id="sliderTrack">
-          <div class="slide"><div class="slide-code">Pathway A &middot; Core (0107 / 0125)</div><h3 class="slide-title">Core Supports</h3><p class="slide-desc">Daily living, community access, and routine support for coordinators, families, carers, and self-managed participants.</p><a class="slide-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfMG6juvZsI3c-AmIUkO9FDYS0HyadG0NYlz3QAxX1LCCsItg/viewform" target="_blank" rel="noopener">Start Core Referral</a></div>
-          <div class="slide"><div class="slide-code">Pathway B &middot; Urgent</div><h3 class="slide-title">Hospital Discharge</h3><p class="slide-desc">Fast-tracked handover checks to coordinate safe transition home or interim support without gaps.</p><a class="slide-cta" href="tel:1800730713">Urgent Discharge Call</a></div>
-          <div class="slide"><div class="slide-code">Pathway C &middot; Module 2A</div><h3 class="slide-title">High-Intensity</h3><p class="slide-desc">Pre-screened readiness (Module 2A), BSP/risk review, and worker-match verification before shifts begin.</p><a class="slide-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfMG6juvZsI3c-AmIUkO9FDYS0HyadG0NYlz3QAxX1LCCsItg/viewform" target="_blank" rel="noopener">Start High-Intensity Referral</a></div>
-          <div class="slide"><div class="slide-code">Pathway D &middot; Short / Ongoing</div><h3 class="slide-title">SIL &middot; SDA &middot; Respite</h3><p class="slide-desc">Short-term respite and supported accommodation coordination with clear stakeholder updates.</p><a class="slide-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfMG6juvZsI3c-AmIUkO9FDYS0HyadG0NYlz3QAxX1LCCsItg/viewform" target="_blank" rel="noopener">Request SIL / Respite Info</a></div>
+        <div class="pillar">
+          <span class="card-label">Pillar 01 · Speed</span>
+          <strong>Less Chasing</strong>
+          <span>Honest yes/no capacity checks without endless threads.</span>
+        </div>
+        <div class="pillar">
+          <span class="card-label">Pillar 02 · Clinical</span>
+          <strong>Safer Handovers</strong>
+          <span>BSP, safety &amp; discharge notes screened before Shift 1.</span>
+        </div>
+        <div class="pillar">
+          <span class="card-label">Pillar 03 · Fit</span>
+          <strong>Right-Fit Matching</strong>
+          <span>CALD background, language &amp; carer preferences early.</span>
         </div>
       </div>
-      <div class="slider-controls">
-        <div class="dots" id="sliderDots">
-          <button class="dot active" type="button" aria-label="Slide 1" data-slide="0"></button>
-          <button class="dot" type="button" aria-label="Slide 2" data-slide="1"></button>
-          <button class="dot" type="button" aria-label="Slide 3" data-slide="2"></button>
-          <button class="dot" type="button" aria-label="Slide 4" data-slide="3"></button>
+    </section>
+
+    <section class="panel pathway-panel reveal" aria-label="Care pathways">
+      <div class="panel-kicker">Care Pathways</div>
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" aria-selected="true" data-slide="0">Pathway A · Core</button>
+        <button class="tab" role="tab" aria-selected="false" data-slide="1">Pathway B · Discharge</button>
+        <button class="tab" role="tab" aria-selected="false" data-slide="2">Pathway C · High-Intensity</button>
+        <button class="tab" role="tab" aria-selected="false" data-slide="3">Pathway D · SIL / SDA / Respite</button>
+      </div>
+      <div class="slide-box">
+        <div class="slide active" data-index="0">
+          <span class="pathway-tag">Pathway A · Daily Living</span>
+          <h2>Core Support &amp; Community Access</h2>
+          <p class="slide-desc">Daily living assistance, household routines, and community participation across Melbourne.</p>
+          <div class="slide-meta">
+            <div class="meta-card"><span class="meta-label">Ideal for</span>Ongoing shifts &amp; capacity checks</div>
+            <div class="meta-card"><span class="meta-label">Start with</span>Non-identifying suburb, hours &amp; language</div>
+          </div>
         </div>
-        <button class="auto-toggle" type="button" id="autoToggle">Auto-slide: On</button>
+        <div class="slide" data-index="1">
+          <span class="pathway-tag urgent">Pathway B · Urgent Triage</span>
+          <h2>Hospital Discharge &amp; Rapid Transition</h2>
+          <p class="slide-desc">Time-sensitive post-acute bridging and 1-on-1 handover coordination.</p>
+          <div class="slide-meta">
+            <div class="meta-card"><span class="meta-label">Ideal for</span>Ward discharges &amp; urgent cover</div>
+            <div class="meta-card"><span class="meta-label">Fastest route</span>Call 1800 730 713</div>
+          </div>
+        </div>
+        <div class="slide" data-index="2">
+          <span class="pathway-tag">Pathway C · Module 2A Ready</span>
+          <h2>High-Intensity Daily Supports</h2>
+          <p class="slide-desc">Pre-screened readiness, BSP/risk review, and worker-match verification before shifts begin.</p>
+          <div class="slide-meta">
+            <div class="meta-card"><span class="meta-label">Ideal for</span>Complex care &amp; strict handovers</div>
+            <div class="meta-card"><span class="meta-label">Start with</span>Intake form or direct triage</div>
+          </div>
+        </div>
+        <div class="slide" data-index="3">
+          <span class="pathway-tag urgent">Pathway D · Accommodation</span>
+          <h2>SIL · SDA · Short-Term Respite</h2>
+          <p class="slide-desc">Planned and short-notice respite coordination plus supported accommodation enquiries.</p>
+          <div class="slide-meta">
+            <div class="meta-card"><span class="meta-label">Ideal for</span>Carer breaks &amp; housing transitions</div>
+            <div class="meta-card"><span class="meta-label">Start with</span>Request availability via intake form</div>
+          </div>
+        </div>
+        <div class="slider-bar">
+          <div class="nav-group">
+            <button class="btn btn-ghost" type="button" id="prevSlide">Prev</button>
+            <button class="btn btn-ghost" type="button" id="nextSlide">Next</button>
+            <button class="btn btn-ghost" type="button" id="toggleAuto" aria-pressed="true">Auto-slide: On</button>
+          </div>
+          <div class="dots">
+            <button class="dot active" type="button" data-slide="0" aria-label="Slide 1"></button>
+            <button class="dot" type="button" data-slide="1" aria-label="Slide 2"></button>
+            <button class="dot" type="button" data-slide="2" aria-label="Slide 3"></button>
+            <button class="dot" type="button" data-slide="3" aria-label="Slide 4"></button>
+          </div>
+        </div>
       </div>
     </section>
-    <section class="card">
-      <h2>What We Capture Upfront</h2>
-      <div class="capture-grid">
-        <div class="capture-box"><strong>Management &amp; Billing</strong><span>Plan, self, or NDIA-managed clarity before booking.</span></div>
-        <div class="capture-box"><strong>Location &amp; Timing</strong><span>Suburb, holiday/ongoing windows &amp; shift cadence.</span></div>
-        <div class="capture-box"><strong>Cultural &amp; Language Fit</strong><span>CALD background, interpreters &amp; carer style.</span></div>
-        <div class="capture-box"><strong>Care &amp; Risk Context</strong><span>BSP status, handover notes &amp; continuity needs.</span></div>
+
+    <section class="panel expectations-panel reveal" aria-label="What we capture upfront">
+      <div class="panel-kicker">What We Capture Upfront</div>
+      <div class="expectations">
+        <div class="exp-card">
+          <span class="card-label">Check 01 · Funding</span>
+          <strong>Management &amp; Billing</strong>
+          <span>Plan, self, or NDIA-managed clarity before booking.</span>
+        </div>
+        <div class="exp-card">
+          <span class="card-label">Check 02 · Geography</span>
+          <strong>Location &amp; Timing</strong>
+          <span>Suburb, holiday/ongoing windows &amp; shift cadence.</span>
+        </div>
+        <div class="exp-card">
+          <span class="card-label">Check 03 · Culture</span>
+          <strong>Cultural &amp; Language Fit</strong>
+          <span>CALD background, interpreters &amp; carer style.</span>
+        </div>
+        <div class="exp-card">
+          <span class="card-label">Check 04 · Readiness</span>
+          <strong>Care &amp; Risk Context</strong>
+          <span>BSP status, handover notes &amp; continuity needs.</span>
+        </div>
       </div>
     </section>
-    <section class="cta-hub">
-      <h3 class="cta-title">Choose Your Fastest Referral Option</h3>
-      <p class="cta-sub">Share general care needs, timing, and preferred language first—we handle the rest directly with you.</p>
-      <div class="cta-options">
-        <div class="cta-option"><div><strong>1. 2-Minute Form</strong><p>Ideal for availability checks, cultural &amp; language matching, and planned bookings.</p></div><div class="cta-actions"><a href="https://docs.google.com/forms/d/e/1FAIpQLSfMG6juvZsI3c-AmIUkO9FDYS0HyadG0NYlz3QAxX1LCCsItg/viewform" target="_blank" rel="noopener">Open Google Form</a></div></div>
-        <div class="cta-option"><div><strong>2. Direct Call / SMS</strong><p>Best for urgent hospital discharges, respite timing, or quick questions.</p></div><div class="cta-actions"><a class="alt" href="tel:1800730713">Call 1800 730 713</a></div></div>
-        <div class="cta-option"><div><strong>3. Email / Share Link</strong><p>Send care notes by email or copy the form link to forward to a colleague or family member.</p></div><div class="cta-actions"><a href="mailto:info@zenoracare.com.au?subject=NDIS%20Referral%20%E2%80%94%20Zenora%20Care">Email Team</a><button class="alt" type="button" id="copyFormBtn">Copy Link</button></div></div>
+
+    <section id="refer-hub" class="cta-hub reveal" aria-label="Referral options">
+      <div class="panel-kicker">Referral Hub</div>
+      <h2>Choose Your Fastest Referral Option</h2>
+      <p>Share general care needs, timing, and preferred language first—we handle the rest directly with you.</p>
+      <div class="cta-grid">
+        <div class="cta-card featured">
+          <div>
+            <span class="card-label">Option 01 · Planned</span>
+            <strong>2-Minute Form</strong>
+            <p>Ideal for availability checks, cultural &amp; language matching, and planned bookings.</p>
+          </div>
+          <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSfMG6juvZsI3c-AmIUkO9FDYS0HyadG0NYlz3QAxX1LCCsItg/viewform" target="_blank" rel="noopener noreferrer" data-intake-link>Open Google Form</a>
+        </div>
+        <div class="cta-card">
+          <div>
+            <span class="card-label">Option 02 · Urgent</span>
+            <strong>Direct Call / SMS</strong>
+            <p>Best for urgent hospital discharges, respite timing, or quick questions.</p>
+          </div>
+          <a class="btn btn-ghost" href="tel:1800730713">Call 1800 730 713</a>
+        </div>
+        <div class="cta-card">
+          <div>
+            <span class="card-label">Option 03 · Handover</span>
+            <strong>Email / Share Link</strong>
+            <p>Send care notes by email or copy the referral link to forward to a colleague.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a class="btn btn-primary" href="mailto:info@zenoracare.com.au?subject=Zenora%20Care%20Referral%20Enquiry">Email Team</a>
+            <button class="btn btn-ghost" type="button" id="cardCopyLink">Copy Link</button>
+          </div>
+        </div>
       </div>
     </section>
-    <footer class="footer">
-      <a href="tel:1800730713">1800 730 713</a> &nbsp;&middot;&nbsp;
-      <a href="mailto:info@zenoracare.com.au">info@zenoracare.com.au</a> &nbsp;&middot;&nbsp;
-      Melbourne, VIC
-    </footer>
-  </div>
-  <div class="sticky-bar">
+  </main>
+
+  <nav class="sticky-bar" aria-label="Zenora Care referral options">
     <div class="sticky-inner">
       <span class="sticky-label">Zenora Care Referral Options</span>
       <div class="sticky-actions">
-        <a class="sticky-form" href="https://docs.google.com/forms/d/e/1FAIpQLSfMG6juvZsI3c-AmIUkO9FDYS0HyadG0NYlz3QAxX1LCCsItg/viewform" target="_blank" rel="noopener">2-Min Form</a>
-        <a class="sticky-call" href="tel:1800730713">Call 1800 730 713</a>
-        <a class="sticky-mail" href="mailto:info@zenoracare.com.au?subject=Referral%20%E2%80%94%20Zenora%20Care">Email</a>
+        <a class="btn btn-gold" href="https://docs.google.com/forms/d/e/1FAIpQLSfMG6juvZsI3c-AmIUkO9FDYS0HyadG0NYlz3QAxX1LCCsItg/viewform" target="_blank" rel="noopener noreferrer" data-intake-link>2-Min Form</a>
+        <a class="btn btn-ghost" href="tel:1800730713">Call 1800 730 713</a>
+        <a class="btn btn-ghost" href="mailto:info@zenoracare.com.au?subject=Zenora%20Care%20Referral%20Enquiry">Email</a>
       </div>
     </div>
-  </div>
-  <div class="toast" id="toast">Form link copied to clipboard.</div>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Link copied</div>
+
   <script>
-    const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfMG6juvZsI3c-AmIUkO9FDYS0HyadG0NYlz3QAxX1LCCsItg/viewform";
-    const track = document.getElementById("sliderTrack");
-    const tabs = Array.from(document.querySelectorAll(".tab-btn"));
-    const dots = Array.from(document.querySelectorAll(".dot"));
-    const slider = document.getElementById("pathwaySlider");
-    const autoToggle = document.getElementById("autoToggle");
-    let current = 0, autoPlay = true, timer = null;
-    function goToSlide(index) {
-      current = (index + tabs.length) % tabs.length;
-      track.style.transform = `translateX(-${current * 100}%)`;
-      tabs.forEach((t, i) => t.classList.toggle("active", i === current));
-      dots.forEach((d, i) => d.classList.toggle("active", i === current));
-    }
-    function startTimer() { stopTimer(); if (autoPlay) timer = setInterval(() => goToSlide(current + 1), 4500); }
-    function stopTimer() { if (timer) { clearInterval(timer); timer = null; } }
-    tabs.forEach((btn) => btn.addEventListener("click", () => { goToSlide(Number(btn.dataset.slide)); startTimer(); }));
-    dots.forEach((btn) => btn.addEventListener("click", () => { goToSlide(Number(btn.dataset.slide)); startTimer(); }));
-    autoToggle.addEventListener("click", () => { autoPlay = !autoPlay; autoToggle.textContent = autoPlay ? "Auto-slide: On" : "Auto-slide: Off"; startTimer(); });
-    slider.addEventListener("mouseenter", stopTimer);
-    slider.addEventListener("mouseleave", startTimer);
-    startTimer();
-    const copyBtn = document.getElementById("copyFormBtn");
-    const toast = document.getElementById("toast");
-    copyBtn.addEventListener("click", async () => {
-      try { await navigator.clipboard.writeText(FORM_URL); toast.textContent = "Form link copied to clipboard."; }
-      catch (_) { toast.textContent = "Copy link: " + FORM_URL; }
-      toast.classList.add("show");
-      setTimeout(() => toast.classList.remove("show"), 2600);
-    });
+    (function () {
+      const RESPONDER_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfMG6juvZsI3c-AmIUkO9FDYS0HyadG0NYlz3QAxX1LCCsItg/viewform";
+      const FALLBACK_URL = "https://zenoracare.com.au/refer/";
+
+      document.querySelectorAll('a[data-intake-link]').forEach((a) => {
+        const href = a.getAttribute("href") || "";
+        if (href.includes("/edit")) a.setAttribute("href", RESPONDER_URL);
+      });
+
+      const tabs = Array.from(document.querySelectorAll(".tab"));
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      const dots = Array.from(document.querySelectorAll(".dot"));
+      let idx = 0, auto = true, timer = null;
+
+      function go(n) {
+        idx = (n + slides.length) % slides.length;
+        slides.forEach((s, i) => s.classList.toggle("active", i === idx));
+        tabs.forEach((t, i) => t.setAttribute("aria-selected", String(i === idx)));
+        dots.forEach((d, i) => d.classList.toggle("active", i === idx));
+      }
+
+      function start() {
+        clearInterval(timer);
+        if (auto) timer = setInterval(() => go(idx + 1), 6000);
+      }
+
+      tabs.forEach((t) => t.addEventListener("click", () => { go(Number(t.dataset.slide)); start(); }));
+      dots.forEach((d) => d.addEventListener("click", () => { go(Number(d.dataset.slide)); start(); }));
+      document.getElementById("prevSlide").addEventListener("click", () => { go(idx - 1); start(); });
+      document.getElementById("nextSlide").addEventListener("click", () => { go(idx + 1); start(); });
+      const autoBtn = document.getElementById("toggleAuto");
+      autoBtn.addEventListener("click", () => {
+        auto = !auto;
+        autoBtn.setAttribute("aria-pressed", String(auto));
+        autoBtn.textContent = auto ? "Auto-slide: On" : "Auto-slide: Off";
+        start();
+      });
+      start();
+
+      const reveals = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); } });
+        }, { threshold: 0.1 });
+        reveals.forEach((el) => io.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add("visible"));
+      }
+
+      const toast = document.getElementById("toast");
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 2200);
+      }
+      async function copyUrl() {
+        const url = window.location.href.startsWith("http") ? window.location.href : FALLBACK_URL;
+        try { await navigator.clipboard.writeText(url); showToast("Copied " + url); }
+        catch (_) { showToast("Share: " + FALLBACK_URL); }
+      }
+      document.getElementById("copyPageLink").addEventListener("click", copyUrl);
+      document.getElementById("cardCopyLink").addEventListener("click", copyUrl);
+    })();
   </script>
 </body>
 </html>
